@@ -39,7 +39,9 @@ function grid = generate_grid(L,p)
     %Relabel every cluster so it is 1,2,...,n
     cluster_labels = unique(grid);
     %Remove the zero label
-    cluster_labels(1) = [];
+    if cluster_labels(1) == 0
+        cluster_labels(1) = [];
+    end
     n = length(cluster_labels);
     %Shuffling the order of the new labels will make distinguishing the
     %clusters easier on a color map
