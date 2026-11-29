@@ -1,26 +1,24 @@
 function grid = generate_grid(L,p)
     grid = zeros(L,L);
     label = 1;
-    % check if each site is active
+    prev_active = false;
+    %Check if each site is active and connected horizontally
     for i = 1:L
         
         for j = 1:L
             x = rand;
             if x < p
+               if prev_active == false                   
+                    label = label + 1;
+                end
                 grid(i,j) = label;
-                label = label + 1;
+                prev_active = true;
+            else
+                prev_active = false;
             end
         end
             label = label + 1;
-    end
-    %Check if two sites are horizontally connected
-    for j = 2:L
-        for i = 1:L
-            if grid(i,j) ~= 0 && grid(i,j-1) ~= 0 && grid(i,j) ~= grid(i,j-1)
-                new_label = grid(i,j-1);
-                grid(i,j) = new_label;
-            end
-        end
+            prev_active = false;
     end
     %Check if each cluster is connected to the cluster below it
     for i = 2:L
