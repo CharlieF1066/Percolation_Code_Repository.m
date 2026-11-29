@@ -1,6 +1,6 @@
 function grid = generate_grid(L,p)
     grid = zeros(L,L);
-    label = 1;
+    label = 0;
     prev_active = false;
     %Check if each site is active and connected horizontally
     for i = 1:L
