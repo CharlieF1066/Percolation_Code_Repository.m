@@ -35,8 +35,8 @@ end
 
 
 set(gca,'XScale','log','YScale','log')
-xlabel('Cluster size')
-ylabel('Number density n(s,p)')
+xlabel('Cluster Size')
+ylabel('Number Density n(s,p)')
 legend(compose('p = %.5g', p_values));
 fontsize(gcf, 18, "points")
 
