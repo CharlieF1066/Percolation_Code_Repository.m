@@ -43,8 +43,8 @@ end
 %plots the graph of spanning cluster density against occupation probability
 %
 plot(p_values,P);
-xlabel('occupation probability p');
-ylabel('spanning cluster density P(p,L)');
-title("spanning cluster density against occupation probability for L=100");
+xlabel('Occupation Probability p');
+ylabel('Spanning Cluster Density P(p,L)');
+title("Spanning Cluster Density Against Occupation Probability for L=100");
 grid on;
 
