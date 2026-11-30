@@ -58,6 +58,8 @@ for ip = 1:length(p_values)
             valid = n_bin > 0;
 
             loglog(s_bin(valid),n_bin(valid),'-o', ...
+                'LineWidth',2, ...
+                'MarkerSize',6, ...
                 'DisplayName',['a = ' num2str(a)]);
 
         end
@@ -73,9 +75,11 @@ for ip = 1:length(p_values)
         legend('Location','best');
         grid on;
         hold off;
+        fontsize(gcf, 18, "points")
 
     end
 
     sgtitle(['Cluster number density for p = ' num2str(p)]);
+    fontsize(gcf, 18, "points")
 
 end
