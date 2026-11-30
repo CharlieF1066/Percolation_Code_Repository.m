@@ -5,7 +5,7 @@ close all;
 
 %% Parameters
 p_values = [0.50 0.54 0.58];
-L_values = [32 64 128];
+L_values = [16 32 64 128];
 a_values = [1.5 2 3];
 
 nsamp = 50;
@@ -68,7 +68,7 @@ for ip = 1:length(p_values)
         title(['L = ' num2str(L)]);
 
         xlim([1 20]);
-        ylim([0 0.07]);
+        ylim([0 0.1]);
 
         legend('Location','best');
         grid on;
