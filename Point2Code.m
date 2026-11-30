@@ -56,14 +56,13 @@ nsptheory = (1-p)^2 * exp(-s/sxi);
 
 %plots the simulated and theoretical distributions of cluster number density
 figure;
-plot(s,nsp,'r');
+plot(s,nsp,'r','LineWidth',3, 'MarkerSize',6.5);
 hold on;
-plot(s, nsptheory,'go');
+plot(s, nsptheory,'bo', 'LineWidth',2, 'MarkerSize',6.5);
 xlabel("s");
 ylabel("n(s,p)");
-title('Cluster Number Density at p =0.90')
 legend("Simulation", "Theory");
-fontsize(gcf, 18, "points")
+fontsize(gcf, 40, "points")
 
 %sets number of simulations, number of sites in the lattice and the
 %different occupation probabilities used
@@ -116,23 +115,22 @@ for k =1:length(pv)
     %calculates theoretical characteristic cluster size
     sxi(k) = -1/log(p);
 
-    semilogy(s,nsp, 'DisplayName',['p = ', num2str(p)]);
+    semilogy(s,nsp, 'DisplayName',['p = ', num2str(p)],'LineWidth',3, 'MarkerSize',6);
 
 end 
 xlim([1 150]);
 yscale('log')
-title("Cluster Number Density for Different Occupation Probabilites");
 xlabel("Cluster Size s")
-ylabel("Cluster Number Density n(s,p)")
-legend;
+ylabel({'Cluster Number';'Density n(s,p)'})
+%ylabel("Cluster Number Density n(s,p)")
+legend('NumColumns', 2, 'Location', 'northeast');
 hold off;
-fontsize(gcf, 18, "points")
+fontsize(gcf, 38, "points")
 
 %plots the average and characteristic cluster sizes against occupation
 %probability
 figure;
-plot(pv, S, 'bo-', pv, sxi, 'r*-');
-title("Average and Characteristic Cluster Sizes");
+plot(pv, S, 'bo-', pv, sxi, 'r*-', 'LineWidth',2, 'MarkerSize',6);
 xlabel('p');
 ylabel(' Cluster Size');
 legend('Average Cluster Size', 'Characteristic Cluster Size', 'Location', 'Best');
