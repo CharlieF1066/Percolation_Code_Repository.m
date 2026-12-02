@@ -45,6 +45,5 @@ end
 plot(p_values,P);
 xlabel('Occupation Probability p');
 ylabel('Spanning Cluster Density P(p,L)');
-title("Spanning Cluster Density Against Occupation Probability for L=100");
 grid on;
 
