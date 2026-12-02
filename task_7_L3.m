@@ -88,3 +88,9 @@ title("Spanning Cluster Density against Occupation probability for L=3");
 legend("Exact", "n = 100", Location = "northwest");
 hold off;
 
+
+%Calculate Scaling exponent, beta
+p_values(1:60) = [];
+exact_values_p(1:60) = [];
+coeffs = polyfit(log(p_values),log(exact_values_p),1);
+beta = coeffs(1) %1.44
