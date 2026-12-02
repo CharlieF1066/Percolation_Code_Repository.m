@@ -104,3 +104,15 @@ title("Error of Spanning Cluster Density and Percolation Probability against Tot
 legend("Percolation Probability","Spanning Cluster Density", Location = "best");
 hold off;
 
+%Calculate scaling exponent
+p_values(1:60) = [];
+exact_values_p(1:60) = [];
+coeffs_exact = polyfit(log(p_values),log(exact_values_p),1);
+beta_exact = coeffs_exact(1);
+v = P(length(nSims),:);
+v(1:60) = [];
+coeffs_estimate = polyfit(log(p_values),log(v),1);
+beta_estimate = coeffs_estimate(1);
+fprintf('Exact beta = %.4f\n', beta_exact)
+fprintf('Estimated beta = %.4f\n', beta_estimate)
+%Neither of these values are very close to the desired result, 1.43
