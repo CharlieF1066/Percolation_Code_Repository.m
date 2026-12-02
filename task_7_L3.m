@@ -90,7 +90,9 @@ hold off;
 
 
 %Calculate Scaling exponent, beta
-p_values(1:60) = [];
-exact_values_p(1:60) = [];
-coeffs = polyfit(log(p_values),log(exact_values_p),1);
-beta = coeffs(1) %1.44
+valid = p_values > 0.59275; 
+coeffs = polyfit(log(p_values(valid)-0.59275),log(exact_values_p(valid)),1);
+beta = coeffs(1); 
+
+coeffs = polyfit(log(p_values(valid)-0.59275),P(valid),1);
+beta_estimate = coeffs(1);
