@@ -1,6 +1,6 @@
 %assign the different dimensions of the lattices to investigate
 L = 2;
-nSims = [10,50,100,500];
+nSims = [10,50,100,250,500];
 P = zeros(length(nSims), 100);
 Pi = zeros(length(nSims), 100);
  %generates 100 equally spaced values of p between 0 and 1
@@ -67,19 +67,19 @@ end
 xlabel("Occupation probability p");
 ylabel("Spanning probability \Pi(p,l)");
 title("Probability of a Spanning Cluster against occupation probability");
-legend("Exact", "n = 10", "n=50", "n=100", "n=500", Location = "northwest");
+legend("Exact", "n = 10", "n=50", "n=100","n=250", "n=500", Location = "northwest");
 hold off;
 
 figure;
 hold on;
 plot(p_values,exact_values_p)
 for i=1:length(nSims)
-    plot(p_values,P(i,:));
+    plot(p_values,P(i,:),'--');
 end 
 xlabel("Occupation probability p");
 ylabel("Spanning cluster density P(p,L)");
 title("Spanning Cluster Density against Occupation probability");
-legend("Exact", "n = 10", "n=50", "n=100", "n=500", Location = "northwest");
+legend("Exact", "n = 10", "n=50", "n=100","n=250", "n=500", Location = "northwest");
 hold off;
 
 
