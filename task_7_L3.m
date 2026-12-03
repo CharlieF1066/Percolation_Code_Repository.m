@@ -60,9 +60,9 @@ exact_values_pi = 6*p_values.^3.*(1-p_values).^6+44*p_values.^4.*(1-p_values).^5
                   36*p_values.^7.*(1-p_values).^2+9*p_values.^8.*(1-p_values).^1+p_values.^9;
 
 exact_values_p  = 2*p_values.^3.*(1-p_values).^6+(158/9)*p_values.^4.*(1-p_values).^5+...
-    53*p_values.^5.*(1-p_values).^4+(452/9)*p_values.^6.*(1-p_values).^3+...
-    28*p_values.^7.*(1-p_values).^2+8*p_values.^8.*(1-p_values).^1+p_values.^9;
-    
+    (163/3)*p_values.^5.*(1-p_values).^4+(448/9)*p_values.^6.*(1-p_values).^3+...
+    (248/9)*p_values.^7.*(1-p_values).^2+8*p_values.^8.*(1-p_values).^1+p_values.^9;
+
 figure;
 subplot(2, 1, 1);
 hold on;
@@ -88,11 +88,11 @@ title("Spanning Cluster Density against Occupation probability for L=3");
 legend("Exact", "n = 100", Location = "northwest");
 hold off;
 
-
 %Calculate Scaling exponent, beta
 valid = p_values > 0.59275; 
 coeffs = polyfit(log(p_values(valid)-0.59275),log(exact_values_p(valid)),1);
-beta = coeffs(1); 
-
+beta_exact = coeffs(1);
 coeffs = polyfit(log(p_values(valid)-0.59275),P(valid),1);
 beta_estimate = coeffs(1);
+fprintf('Exact beta = %.4f\n', beta_exact)
+fprintf('Estimated beta = %.4f\n', beta_estimate)
