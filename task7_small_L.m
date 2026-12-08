@@ -1,5 +1,4 @@
 %assign the different dimensions of the lattices to investigate
-set(groot, 'defaultLineLineWidth', 2)
 L = 2;
 nSims = [10,50,100,250,500,1000];
 P = zeros(length(nSims), 100);
@@ -127,31 +126,32 @@ exact_values_p_3  = 2*p_values.^3.*(1-p_values).^6+(158/9)*p_values.^4.*(1-p_val
 
 figure;
 hold on;
+plot(p_values,p_values,'k-.')
 plot(p_values,exact_values_pi,'b--', LineWidth=1.5)
 plot(p_values,exact_values_pi_3,'r--',LineWidth=1.5)
 plot(p_values, Pi(1,:));
 plot(p_values, Pi(4,:),'g');
 plot(p_values, Pi_3(1,:),'c');
-xlabel("Occupation Probability p");
-ylabel("Spanning Probability \Pi(p,l)");
-title("Probability of a Spanning Cluster Against occupation probability");
-legend("Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
+xlabel("Occupation probability p");
+ylabel("Spanning probability \Pi(p,l)");
+title("Probability of a Spanning Cluster against occupation probability");
+legend("L=1","Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
 hold off;
-fontsize(gcf,22, "points")
 
 figure;
 hold on;
+plot(p_values,p_values,'k-.')
 plot(p_values,exact_values_p,'b--', LineWidth=1.5)
 plot(p_values,exact_values_p_3,'r--',LineWidth=1.5)
 plot(p_values, P(1,:));
 plot(p_values, P(4,:),'g');
 plot(p_values, P_3(1,:),'c');
-xlabel("Occupation Probability p");
-ylabel("Spanning Cluster Density P(p,L)");
-title("Spanning Cluster Density Against Occupation Probability");
-legend("Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
+xlabel("Occupation probability p");
+ylabel("Spanning cluster density P(p,L)");
+title("Spanning Cluster Density against Occupation probability");
+legend("L=1","Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
 hold off;
-fontsize(gcf,22, "points")
+
 
 errors_p = zeros(length(nSims),100);
 errors_pi = zeros(length(nSims),100);
@@ -169,11 +169,10 @@ hold on;
 plot(log(nSims),log(RMS_error_pi))
 plot(log(nSims),log(RMS_error_p))
 xlabel("log(N)");
-ylabel("log(RMS Error)");
-title("Root Mean Squared Error for Probabilities Against Simulation Count for L=2");
+ylabel("log(RMS error)");
+title("Root Mean Squared Error for Probabilities against Simulation Count for L=2");
 legend("Percolation Probability","Spanning Cluster Density", Location = "best");
 hold off;
-fontsize(gcf,22, "points")
 
 %Calculate scaling exponent
 v = P(length(nSims),:);
@@ -193,3 +192,4 @@ coeffs = polyfit(log(p_values(valid)-0.59275),P_3(valid),1);
 beta_estimate_3 = coeffs(1);
 fprintf('Exact beta, for L=3, = %.4f\n', beta_exact_3)
 fprintf('Estimated beta, for L=3, = %.4f\n', beta_estimate_3)
+
