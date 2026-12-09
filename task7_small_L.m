@@ -126,30 +126,30 @@ exact_values_p_3  = 2*p_values.^3.*(1-p_values).^6+(158/9)*p_values.^4.*(1-p_val
 
 figure;
 hold on;
-plot(p_values,p_values,'k-.')
-plot(p_values,exact_values_pi,'b--', LineWidth=1.5)
-plot(p_values,exact_values_pi_3,'r--',LineWidth=1.5)
-plot(p_values, Pi(1,:));
-plot(p_values, Pi(4,:),'g');
-plot(p_values, Pi_3(1,:),'c');
-xlabel("Occupation probability p");
-ylabel("Spanning probability \Pi(p,l)");
-title("Probability of a Spanning Cluster against occupation probability");
-legend("L=1","Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
+plot(p_values,p_values,'k-.','LineWidth',2)
+plot(p_values,exact_values_pi,'b--', LineWidth=3)
+plot(p_values,exact_values_pi_3,'r--',LineWidth=3)
+plot(p_values, Pi(1,:),'g','LineWidth',2);
+plot(p_values, Pi(4,:),'c','LineWidth',2);
+plot(p_values, Pi_3(1,:),'m','LineWidth',2);
+xlabel("Occupation probability p","FontSize",32);
+ylabel("Spanning probability \Pi(p,l)","FontSize",32);
+lgd1 = legend("L=1","Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
+lgd1.FontSize = 32;
 hold off;
 
 figure;
 hold on;
-plot(p_values,p_values,'k-.')
-plot(p_values,exact_values_p,'b--', LineWidth=1.5)
-plot(p_values,exact_values_p_3,'r--',LineWidth=1.5)
-plot(p_values, P(1,:));
-plot(p_values, P(4,:),'g');
-plot(p_values, P_3(1,:),'c');
-xlabel("Occupation probability p");
-ylabel("Spanning cluster density P(p,L)");
-title("Spanning Cluster Density against Occupation probability");
-legend("L=1","Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
+plot(p_values,p_values,'k-.','LineWidth',2)
+plot(p_values,exact_values_p,'b--', LineWidth=3)
+plot(p_values,exact_values_p_3,'r--',LineWidth=3)
+plot(p_values, P(1,:),'g','LineWidth',2);
+plot(p_values, P(4,:),'c','LineWidth',2);
+plot(p_values, P_3(1,:),'m','LineWidth',2);
+xlabel("Occupation probability p","FontSize",32);
+ylabel("Spanning cluster density P(p,L)","FontSize",32);
+lgd2 = legend("L=1","Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
+lgd2.FontSize = 32;
 hold off;
 
 
@@ -166,15 +166,16 @@ end
 
 figure;
 hold on;
-plot(log(nSims),log(RMS_error_pi))
-plot(log(nSims),log(RMS_error_p))
-xlabel("log(N)");
-ylabel("log(RMS error)");
-title("Root Mean Squared Error for Probabilities against Simulation Count for L=2");
-legend("Percolation Probability","Spanning Cluster Density", Location = "best");
+loglog((nSims),(RMS_error_pi),"LineWidth",2)
+loglog((nSims),(RMS_error_p),"LineWidth",2)
+set(gca, "XScale", "log", "YScale", "log");
+xlabel("Number of Simulations","FontSize",32);
+ylabel("Root Mean Squared Error","FontSize",32);
+lgd3 = legend("Percolation Probability","Spanning Cluster Density", Location = "best");
+lgd3.FontSize = 32;
 hold off;
 
-%Calculate scaling exponent
+%Calculate scaling exponent, beta
 v = P(length(nSims),:);
 valid = p_values > 0.59275; 
 coeffs_exact = polyfit(log(p_values(valid)-0.59275),log(exact_values_p(valid)),1);
