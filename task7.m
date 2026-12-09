@@ -1,5 +1,4 @@
 %assign the different dimensions of the lattices to investigate 
-set(groot, 'defaultLineLineWidth', 2)
 L_values = [8,16,32,64,128,256];
 nSims = 100;
 P = zeros(length(L_values), 100);
@@ -15,6 +14,8 @@ for k = 1:length(L_values)
 
     %loops through each value of p
     for i = 1:length(p_values)
+        disp(i)
+        disp(L)
         p = p_values(i);
         spanningCount = 0;
         for m = 1:nSims 
@@ -60,21 +61,21 @@ end
 figure;
 hold on;
 for i = 1:length(L_values)
-    plot(p_values, Pi(i,:));
+    plot(p_values, Pi(i,:),"LineWidth",2);
 end 
-xlabel("Occupation Probability p");
-ylabel("Spanning Probability \Pi(p,l)");
-legend("L=8", "L=16", "L=32", "L=64", "L=128", "L=256");
+xlabel("Occupation probability p","FontSize",32);
+ylabel("Spanning probability \Pi(p,l)","FontSize",32);
+lgd1 = legend("L=8", "L=16", "L=32", "L=64", "L=128", "L=256");
+lgd1.FontSize = 32;
 hold off;
-fontsize(gcf,18,"points")
 
 figure;
 hold on;
 for i=1:length(L_values)
-    plot(p_values,P(i,:));
+    plot(p_values,P(i,:),"LineWidth",2);
 end 
-xlabel("Occupation Probability p");
-ylabel("Spanning Cluster Density P(p,L)");
-legend("L=8", "L=16", "L=32", "L=64", "L=128", "L=256", Location = "northwest");
+xlabel("Occupation probability p","FontSize",32);
+ylabel("Spanning cluster density P(p,L)","FontSize",32);
+lgd2 = legend("L=8", "L=16", "L=32", "L=64", "L=128", "L=256", Location = "northwest");
+lgd2.FontSize = 32;
 hold off;
-fontsize(gcf,18,"points")
