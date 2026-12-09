@@ -79,3 +79,16 @@ ylabel("Spanning cluster density P(p,L)","FontSize",32);
 lgd2 = legend("L=8", "L=16", "L=32", "L=64", "L=128", "L=256", Location = "northwest");
 lgd2.FontSize = 32;
 hold off;
+
+
+
+%% Estimate critical exponent, beta
+%Choose highest L for best estimate
+k = length(L_values);
+
+%Restrict values of p to avoid transition
+valid = p_values < 0.68 & p_values > 0.61;
+v = P(k,:);
+coeffs = polyfit(log(p_values(valid)-0.59275),log(v(valid)),1);
+beta = coeffs(1);
+fprintf('Estimated beta = %.4f\n', beta)
