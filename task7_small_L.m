@@ -135,7 +135,7 @@ plot(p_values, Pi_3(1,:),'m','LineWidth',2);
 xlabel("Occupation probability p","FontSize",32);
 ylabel("Spanning probability \Pi(p,l)","FontSize",32);
 lgd1 = legend("L=1","Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
-lgd1.FontSize = 32;
+lgd1.FontSize = 24;
 hold off;
 
 figure;
@@ -149,7 +149,7 @@ plot(p_values, P_3(1,:),'m','LineWidth',2);
 xlabel("Occupation probability p","FontSize",32);
 ylabel("Spanning cluster density P(p,L)","FontSize",32);
 lgd2 = legend("L=1","Exact for L=2", "Exact for L=3", "Poor Estimate for L=2","Good Estimate for L=2", "Estimate for L=3", Location = "northwest");
-lgd2.FontSize = 32;
+lgd2.FontSize = 24;
 hold off;
 
 
